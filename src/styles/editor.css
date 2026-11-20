@@ -9,6 +9,10 @@ canvas {
 .layout {
 	display: flex;
 }
-.layout > :global(:first-child) {
+.layout > :first-child {
 	flex: 1;
+	min-width: 0;
+}
+.editor {
+	height: 100vh;
 }

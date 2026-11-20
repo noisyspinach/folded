@@ -1,25 +1,44 @@
 <script>
+	import '#lib/blocks/defs.js';
+	import { theme } from '#lib/blocks/theme.js';
+	import { toolbox } from '#lib/blocks/toolbox.js';
 	import * as Blockly from 'blockly';
 	import { onMount } from 'svelte';
 
 	let container;
+	let workspace;
 
-	const toolbox = {
-		kind: 'flyoutToolbox',
-		contents: [{ kind: 'block', type: 'controls_repeat_ext' }]
-	};
+	export function getProgram() {
+		return Blockly.serialization.workspaces.save(workspace);
+	}
 
 	onMount(() => {
-		const workspace = Blockly.inject(container, { toolbox });
+		workspace = Blockly.inject(container, {
+			toolbox,
+			theme,
+			renderer: 'zelos',
+			trashcan: true,
+			move: {
+				scrollbars: {
+					horizontal: true,
+					vertical: true
+				},
+				drag: true,
+				wheel: false
+			},
+			zoom: {
+				controls: true,
+				wheel: true,
+				startScale: 1.0,
+				maxScale: 3,
+				minScale: 0.3,
+				scaleSpeed: 1.2,
+				pinch: true
+			},
+			grid: { spacing: 20, length: 3, colour: '#ccc', snap: true }
+		});
 		return () => workspace.dispose();
 	});
 </script>
 
 <div bind:this={container} class="editor"></div>
-
-<style>
-	.editor {
-		width: 100%;
-		height: 100vh;
-	}
-</style>
