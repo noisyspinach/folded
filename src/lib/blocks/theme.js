@@ -12,6 +12,12 @@ export const theme = Blockly.Theme.defineTheme('folded', {
 	startHats: true,
 	blockStyles: {
 		event_blocks: style('#f55050'),
-		motion_blocks: style('#fe9e5a')
+		motion_blocks: style('#46c64f'),
+		control_blocks: style('#5162e0')
+	},
+	fontStyle: {
+		family: "'Adwaita Sans', sans-serif",
+		weight: 'bold',
+		size: 14
 	}
 });

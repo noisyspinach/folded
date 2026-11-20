@@ -42,5 +42,31 @@ Blockly.common.defineBlocksWithJsonArray([
 		previousStatement: null,
 		nextStatement: null,
 		style: 'motion_blocks'
+	},
+	{
+		type: 'repeat',
+		message0: 'repeat %1 times',
+		args0: [{ type: 'field_number', name: 'TIMES', value: 10, min: 0, precision: 1 }],
+		message1: '%1',
+		args1: [{ type: 'input_statement', name: 'DO' }],
+		previousStatement: null,
+		nextStatement: null,
+		style: 'control_blocks'
+	},
+	{
+		type: 'set_fps',
+		message0: 'set framerate to %1',
+		args0: [{ type: 'field_number', name: 'FPS', value: 30, min: 1, precision: 1 }],
+		previousStatement: null,
+		nextStatement: null,
+		style: 'control_blocks'
+	},
+	{
+		type: 'forever',
+		message0: 'forever',
+		message1: '%1',
+		args1: [{ type: 'input_statement', name: 'DO' }],
+		previousStatement: null,
+		style: 'control_blocks'
 	}
 ]);

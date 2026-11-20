@@ -2,6 +2,7 @@
 	import '#lib/blocks/defs.js';
 	import { theme } from '#lib/blocks/theme.js';
 	import { toolbox } from '#lib/blocks/toolbox.js';
+	import '@fontsource/adwaita-sans';
 	import * as Blockly from 'blockly';
 	import { onMount } from 'svelte';
 

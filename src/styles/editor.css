@@ -16,3 +16,11 @@ canvas {
 .editor {
 	height: 100vh;
 }
+
+:global(.blocklyBlock.control_blocks .blocklyText) {
+	fill: #000000;
+}
+
+* {
+	font-family: 'Adwaita Sans', 'Arial', 'Helvetica', sans-serif;
+}

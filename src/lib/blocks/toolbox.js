@@ -9,6 +9,16 @@ export const toolbox = {
 		},
 		{
 			kind: 'category',
+			name: 'Control',
+			colour: '#ffab19',
+			contents: [
+				{ kind: 'block', type: 'set_fps' },
+				{ kind: 'block', type: 'repeat' },
+				{ kind: 'block', type: 'forever' }
+			]
+		},
+		{
+			kind: 'category',
 			name: 'Movement',
 			colour: '#fe9e5a',
 			contents: [
