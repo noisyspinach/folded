@@ -6,6 +6,7 @@ export default defineConfig({
 	build: {
 		assetsInlineLimit(filePath) {
 			if (filePath.includes('lucide-static')) return false;
+			if (filePath.includes('/src/lib/assets/')) return false;
 		}
 	},
 	plugins: [

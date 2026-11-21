@@ -36,7 +36,18 @@ export const toolbox = {
 						}
 					}
 				},
-				{ kind: 'block', type: 'forever' }
+				{
+					kind: 'block',
+					type: 'while',
+					inputs: {
+						COND: {
+							shadow: {
+								type: 'shadow_bool',
+								fields: { BOOL: true }
+							}
+						}
+					}
+				}
 			]
 		},
 		{

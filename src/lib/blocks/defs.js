@@ -4,8 +4,17 @@ import { registerFieldAngle } from '@blockly/field-angle';
 import * as Blockly from 'blockly';
 import RotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
 import RotateCw from 'lucide-static/icons/rotate-cw.svg?raw';
+import './fields.js';
 
 registerFieldAngle();
+
+Blockly.Extensions.register('shadow_colour', function () {
+	const setParent = this.setParent;
+	this.setParent = function (parent) {
+		setParent.call(this, parent);
+		if (parent) this.setStyle(parent.getStyleName());
+	};
+});
 
 Blockly.common.defineBlocksWithJsonArray([
 	{
@@ -110,11 +119,13 @@ Blockly.common.defineBlocksWithJsonArray([
 		style: 'control_blocks'
 	},
 	{
-		type: 'forever',
-		message0: 'forever',
+		type: 'while',
+		message0: 'while %1',
+		args0: [{ type: 'input_value', name: 'COND', check: 'Boolean' }],
 		message1: '%1',
 		args1: [{ type: 'input_statement', name: 'DO' }],
 		previousStatement: null,
+		nextStatement: null,
 		style: 'control_blocks'
 	},
 	{
@@ -122,20 +133,31 @@ Blockly.common.defineBlocksWithJsonArray([
 		message0: '%1',
 		args0: [{ type: 'field_number', name: 'NUM', value: 0 }],
 		output: null,
-		style: 'motion_blocks'
+		extensions: ['shadow_colour'],
+		style: 'uncategorized_blocks'
 	},
 	{
 		type: 'shadow_str',
 		message0: '%1',
 		args0: [{ type: 'field_input', name: 'TEXT', text: 'abc' }],
 		output: null,
-		style: 'motion_blocks'
+		extensions: ['shadow_colour'],
+		style: 'uncategorized_blocks'
 	},
 	{
 		type: 'shadow_angle',
 		message0: '%1',
 		args0: [{ type: 'field_angle', name: 'ANGLE', angle: 90 }],
 		output: null,
-		style: 'motion_blocks'
+		extensions: ['shadow_colour'],
+		style: 'uncategorized_blocks'
+	},
+	{
+		type: 'shadow_bool',
+		message0: '%1',
+		args0: [{ type: 'field_toggle', name: 'BOOL', value: false }],
+		output: 'Boolean',
+		extensions: ['shadow_colour'],
+		style: 'uncategorized_blocks'
 	}
 ]);
