@@ -12,8 +12,30 @@ export const toolbox = {
 			name: 'Control',
 			colour: '#ffab19',
 			contents: [
-				{ kind: 'block', type: 'set_fps' },
-				{ kind: 'block', type: 'repeat' },
+				{
+					kind: 'block',
+					type: 'set_fps',
+					inputs: {
+						FPS: {
+							shadow: {
+								type: 'shadow_num',
+								fields: { NUM: 30 }
+							}
+						}
+					}
+				},
+				{
+					kind: 'block',
+					type: 'repeat',
+					inputs: {
+						TIMES: {
+							shadow: {
+								type: 'shadow_num',
+								fields: { NUM: 10 }
+							}
+						}
+					}
+				},
 				{ kind: 'block', type: 'forever' }
 			]
 		},
@@ -22,9 +44,43 @@ export const toolbox = {
 			name: 'Movement',
 			colour: '#fe9e5a',
 			contents: [
-				{ kind: 'block', type: 'change_x' },
-				{ kind: 'block', type: 'change_y' },
-				{ kind: 'block', type: 'turn' }
+				{
+					kind: 'block',
+					type: 'change_x',
+					inputs: {
+						DX: {
+							shadow: {
+								type: 'shadow_num',
+								fields: { NUM: 10 }
+							}
+						}
+					}
+				},
+				{
+					kind: 'block',
+					type: 'change_y',
+					inputs: {
+						DY: {
+							shadow: {
+								type: 'shadow_num',
+								fields: { NUM: 10 }
+							}
+						}
+					}
+				},
+				{
+					kind: 'block',
+					type: 'turn',
+					inputs: {
+						DEGREES: {
+							shadow: {
+								type: 'shadow_angle',
+								fields: { ANGLE: 15 }
+							}
+						}
+					}
+				},
+				{ kind: 'block', type: 'position' }
 			]
 		}
 	]

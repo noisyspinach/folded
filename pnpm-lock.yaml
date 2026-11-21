@@ -8,13 +8,22 @@ importers:
 
   .:
     dependencies:
+      '@blockly/field-angle':
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.4.0(jsdom@30.1.3))
       '@fontsource/adwaita-sans':
         specifier: ^5.3.0
         version: 5.3.0
+      '@lucide/svelte':
+        specifier: ^1.76.0
+        version: 1.76.0(svelte@5.57.3)
       blockly:
         specifier: ^13.4.0
         version: 13.4.0(jsdom@30.1.3)
     devDependencies:
+      '@blockly/continuous-toolbox':
+        specifier: ^13.5.0
+        version: 13.5.0(blockly@13.4.0(jsdom@30.1.3))
       '@sveltejs/adapter-auto':
         specifier: ^8.0.1
         version: 8.0.1(@sveltejs/kit@3.3.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8))(svelte@5.57.3)(vite@8.3.8))
@@ -24,6 +33,9 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.3)(vite@8.3.8)
+      lucide-static:
+        specifier: ^1.76.0
+        version: 1.76.0
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -46,6 +58,16 @@ packages:
   '@asamuzakjp/dom-selector@10.0.6':
     resolution: {integrity: sha512-thWv2/7bV1vrCp+tNo8eR8GfpmFh5PhYmDPMNqoYQsPyhLSd8UhV+IZTpKIQ1TGvKKTIV0h9xwEgx7mpx81Zjw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+
+  '@blockly/continuous-toolbox@13.5.0':
+    resolution: {integrity: sha512-bkD9pmNJi88Vpl0WVxjjtpW84ino409O/i5W6ICY0ewi80WIYnJK7cXcOg8YRDhCX4c0l3K0ApR5NPNX2QfeNA==}
+    peerDependencies:
+      blockly: ^13.5.0
+
+  '@blockly/field-angle@13.5.0':
+    resolution: {integrity: sha512-YHT7aZQkwxPkce3ew8dcEPDO/AXSXJgg9yZWKov6+VRRvDw1eeinHoF8oLmjn1cx3Ahy70EGSiQyhPLbOEnLnQ==}
+    peerDependencies:
+      blockly: ^13.5.0
 
   '@bramus/specificity@2.4.3':
     resolution: {integrity: sha512-0GEz8qJWokkUVYQYRukmkSHIFNoBH8QTreeHrAFbvz1XFYc3Y+puhMs8PQ5x8GNugiC2l5jvDBXKLbBIByeSBw==}
@@ -123,6 +145,11 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@lucide/svelte@1.76.0':
+    resolution: {integrity: sha512-cDlhnZsqXm/ktY7ZBir7baKJhvSRRADQe7iZyMYks5qeZeQqTfeH9M+BVsyInt3DrERBYiPrfxf5RmRSgPnUzA==}
+    peerDependencies:
+      svelte: ^5
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -464,6 +491,9 @@ packages:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
     engines: {node: 20 || >=22}
 
+  lucide-static@1.76.0:
+    resolution: {integrity: sha512-8izOkC4xBdjtiIF641S1a21rEZP2DXiAcaRFYMXxwxnaFmgUUqLgelmRMxrNenjuW2pUJZIXEpOMuUcVyadF5Q==}
+
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
@@ -665,6 +695,14 @@ snapshots:
       is-potential-custom-element-name: 1.0.1
       lru-cache: 11.5.3
 
+  '@blockly/continuous-toolbox@13.5.0(blockly@13.4.0(jsdom@30.1.3))':
+    dependencies:
+      blockly: 13.4.0(jsdom@30.1.3)
+
+  '@blockly/field-angle@13.5.0(blockly@13.4.0(jsdom@30.1.3))':
+    dependencies:
+      blockly: 13.4.0(jsdom@30.1.3)
+
   '@bramus/specificity@2.4.3':
     dependencies:
       css-tree: 3.2.1
@@ -731,6 +769,10 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@lucide/svelte@1.76.0(svelte@5.57.3)':
+    dependencies:
+      svelte: 5.57.3
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
@@ -980,6 +1022,8 @@ snapshots:
   locate-character@3.0.0: {}
 
   lru-cache@11.5.3: {}
+
+  lucide-static@1.76.0: {}
 
   magic-string@0.30.21:
     dependencies:

@@ -2,6 +2,7 @@
 	import '#lib/blocks/defs.js';
 	import { theme } from '#lib/blocks/theme.js';
 	import { toolbox } from '#lib/blocks/toolbox.js';
+	import { registerContinuousToolbox } from '@blockly/continuous-toolbox';
 	import '@fontsource/adwaita-sans';
 	import * as Blockly from 'blockly';
 	import { onMount } from 'svelte';
@@ -14,10 +15,16 @@
 	}
 
 	onMount(() => {
+		registerContinuousToolbox();
 		workspace = Blockly.inject(container, {
 			toolbox,
 			theme,
 			renderer: 'zelos',
+			plugins: {
+				flyoutsVerticalToolbox: 'ContinuousFlyout',
+				metricsManager: 'ContinuousMetrics',
+				toolbox: 'ContinuousToolbox'
+			},
 			trashcan: true,
 			move: {
 				scrollbars: {

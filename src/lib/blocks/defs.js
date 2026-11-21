@@ -1,5 +1,11 @@
 // defs as in definitions
+import { registerFieldAngle } from '@blockly/field-angle';
+// I could do import { RotateCcw, RotateCw } from 'lucide-static'; but build times get slow
 import * as Blockly from 'blockly';
+import RotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
+import RotateCw from 'lucide-static/icons/rotate-cw.svg?raw';
+
+registerFieldAngle();
 
 Blockly.common.defineBlocksWithJsonArray([
 	{
@@ -22,7 +28,7 @@ Blockly.common.defineBlocksWithJsonArray([
 	{
 		type: 'change_x',
 		message0: 'change x by %1',
-		args0: [{ type: 'field_number', name: 'DX', value: 10 }],
+		args0: [{ type: 'input_value', name: 'DX', check: 'Number' }],
 		previousStatement: null,
 		nextStatement: null,
 		style: 'motion_blocks'
@@ -30,23 +36,65 @@ Blockly.common.defineBlocksWithJsonArray([
 	{
 		type: 'change_y',
 		message0: 'change y by %1',
-		args0: [{ type: 'field_number', name: 'DY', value: 10 }],
+		args0: [{ type: 'input_value', name: 'DY', check: 'Number' }],
 		previousStatement: null,
 		nextStatement: null,
 		style: 'motion_blocks'
 	},
 	{
 		type: 'turn',
-		message0: 'turn %1 degrees',
-		args0: [{ type: 'field_number', name: 'DEGREES', value: 15 }],
+		message0: 'turn %1 %2',
+		args0: [
+			{ type: 'input_value', name: 'DEGREES', check: 'Number' },
+			{
+				type: 'field_dropdown',
+				name: 'DIR',
+				options: [
+					[
+						{
+							src: `data:image/svg+xml;utf8,${encodeURIComponent(RotateCw.replace('currentColor', 'white'))}`,
+							width: 18,
+							height: 18,
+							alt: 'clockwise'
+						},
+						'CW'
+					],
+					[
+						{
+							src: `data:image/svg+xml;utf8,${encodeURIComponent(RotateCcw.replace('currentColor', 'white'))}`,
+							width: 18,
+							height: 18,
+							alt: 'counter-clockwise'
+						},
+						'CCW'
+					]
+				]
+			}
+		],
 		previousStatement: null,
 		nextStatement: null,
 		style: 'motion_blocks'
 	},
 	{
+		type: 'position',
+		message0: '%1 position',
+		args0: [
+			{
+				type: 'field_dropdown',
+				name: 'AXIS',
+				options: [
+					['x', 'X'],
+					['y', 'Y']
+				]
+			}
+		],
+		output: null,
+		style: 'motion_blocks'
+	},
+	{
 		type: 'repeat',
 		message0: 'repeat %1 times',
-		args0: [{ type: 'field_number', name: 'TIMES', value: 10, min: 0, precision: 1 }],
+		args0: [{ type: 'input_value', name: 'TIMES', check: 'Number' }],
 		message1: '%1',
 		args1: [{ type: 'input_statement', name: 'DO' }],
 		previousStatement: null,
@@ -56,7 +104,7 @@ Blockly.common.defineBlocksWithJsonArray([
 	{
 		type: 'set_fps',
 		message0: 'set framerate to %1',
-		args0: [{ type: 'field_number', name: 'FPS', value: 30, min: 1, precision: 1 }],
+		args0: [{ type: 'input_value', name: 'FPS', check: 'Number' }],
 		previousStatement: null,
 		nextStatement: null,
 		style: 'control_blocks'
@@ -68,5 +116,26 @@ Blockly.common.defineBlocksWithJsonArray([
 		args1: [{ type: 'input_statement', name: 'DO' }],
 		previousStatement: null,
 		style: 'control_blocks'
+	},
+	{
+		type: 'shadow_num',
+		message0: '%1',
+		args0: [{ type: 'field_number', name: 'NUM', value: 0 }],
+		output: null,
+		style: 'motion_blocks'
+	},
+	{
+		type: 'shadow_str',
+		message0: '%1',
+		args0: [{ type: 'field_input', name: 'TEXT', text: 'abc' }],
+		output: null,
+		style: 'motion_blocks'
+	},
+	{
+		type: 'shadow_angle',
+		message0: '%1',
+		args0: [{ type: 'field_angle', name: 'ANGLE', angle: 90 }],
+		output: null,
+		style: 'motion_blocks'
 	}
 ]);
