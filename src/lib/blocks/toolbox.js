@@ -1,3 +1,4 @@
+const num = (n) => ({ shadow: { type: 'shadow_num', fields: { NUM: n } } });
 export const toolbox = {
 	kind: 'categoryToolbox',
 	contents: [
@@ -36,6 +37,12 @@ export const toolbox = {
 						}
 					}
 				},
+				{
+					kind: 'block',
+					type: 'controls_if',
+					inputs: { IF0: { shadow: { type: 'shadow_bool', fields: { BOOL: true } } } }
+				},
+				{ kind: 'block', type: 'wait', inputs: { TIME: num(1) } },
 				{
 					kind: 'block',
 					type: 'while',

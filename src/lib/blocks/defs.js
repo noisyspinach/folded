@@ -1,10 +1,11 @@
 // defs as in definitions
 import { registerFieldAngle } from '@blockly/field-angle';
-// I could do import { RotateCcw, RotateCw } from 'lucide-static'; but build times get slow
 import * as Blockly from 'blockly';
 import RotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
 import RotateCw from 'lucide-static/icons/rotate-cw.svg?raw';
 import './fields.js';
+// I could do import { RotateCcw, RotateCw } from 'lucide-static'; but build times get slow
+import('@blockly/block-plus-minus'); // Wow that works
 
 registerFieldAngle();
 
@@ -124,6 +125,24 @@ Blockly.common.defineBlocksWithJsonArray([
 		args0: [{ type: 'input_value', name: 'COND', check: 'Boolean' }],
 		message1: '%1',
 		args1: [{ type: 'input_statement', name: 'DO' }],
+		previousStatement: null,
+		nextStatement: null,
+		style: 'control_blocks'
+	},
+	{
+		type: 'wait',
+		message0: 'wait %1 %2',
+		args0: [
+			{ type: 'input_value', name: 'TIME', check: 'Number' },
+			{
+				type: 'field_dropdown',
+				name: 'UNIT',
+				options: [
+					['seconds', 'S'],
+					['milliseconds', 'MS']
+				]
+			}
+		],
 		previousStatement: null,
 		nextStatement: null,
 		style: 'control_blocks'
