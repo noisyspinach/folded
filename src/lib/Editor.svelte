@@ -15,6 +15,10 @@
 		return Blockly.serialization.workspaces.save(workspace);
 	}
 
+	export function getXml() {
+		return Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(workspace));
+	}
+
 	onMount(() => {
 		registerContinuousToolbox();
 		workspace = Blockly.inject(container, {

@@ -1,0 +1,71 @@
+<xml>
+	<category name="Events" colour="#f55050">
+		<block type="when_project"></block>
+	</category>
+	<category name="Control" colour="#5162e0">
+		<block type="set_fps">
+			<value name="FPS">
+                <shadow type="shadow_num">
+                   <field name="NUM">60</field>
+                 </shadow>
+            </value>
+		</block>
+		<block type="repeat">
+			<value name="TIMES">
+                <shadow type="shadow_num">
+                    <field name="NUM">10</field>
+                </shadow>
+            </value>
+		</block>
+		<block type="if">
+			<value name="IF0">
+                <shadow type="shadow_bool">
+                    <field name="BOOL">TRUE</field>
+                </shadow>
+            </value>
+		</block>
+		<block type="wait">
+			<value name="TIME">
+                <shadow type="shadow_num">
+                    <field name="NUM">1</field>
+                </shadow>
+            </value>
+		</block>
+		<block type="while">
+			<value name="COND">
+                <shadow type="shadow_bool">
+                    <field name="BOOL">TRUE</field>
+                </shadow>
+            </value>
+		</block>
+	</category>
+	<category name="Movement" colour="#46c64f">
+		<block type="change_x">
+			<value name="DX"><shadow type="shadow_num"><field name="NUM">10</field></shadow></value>
+		</block>
+		<block type="change_y">
+			<value name="DY"><shadow type="shadow_num"><field name="NUM">10</field></shadow></value>
+		</block>
+		<block type="turn">
+			<value name="DEGREES">
+                <shadow type="shadow_angle">
+                    <field name="ANGLE">90</field>
+                </shadow>
+            </value>
+		</block>
+		<block type="position"></block>
+		<block type="arithmetic">
+			<mutation count="1"></mutation>
+			<value name="NUM0">
+                <shadow type="shadow_num">
+                    <field name="NUM">0</field>
+                </shadow>
+            </value>
+            <value name="NUM1">
+                <shadow type="shadow_num">
+                    <field name="NUM">0</field>
+                </shadow>
+            </value>
+		</block>
+	</category>
+</xml>

@@ -98,7 +98,7 @@ Blockly.common.defineBlocksWithJsonArray([
 				]
 			}
 		],
-		output: null,
+		output: 'Number',
 		style: 'motion_blocks'
 	},
 	{
@@ -122,7 +122,7 @@ Blockly.common.defineBlocksWithJsonArray([
 	{
 		type: 'while',
 		message0: 'while %1',
-		args0: [{ type: 'input_value', name: 'COND', check: 'Boolean' }],
+		args0: [{ type: 'input_value', name: 'COND', check: ['Boolean', 'Number'] }],
 		message1: '%1',
 		args1: [{ type: 'input_statement', name: 'DO' }],
 		previousStatement: null,
@@ -132,11 +132,11 @@ Blockly.common.defineBlocksWithJsonArray([
 	{
 		type: 'if',
 		message0: 'if %1',
-		args0: [{ type: 'input_value', name: 'IF0', check: 'Boolean' }],
+		args0: [{ type: 'input_value', name: 'IF0', check: ['Boolean', 'Number'] }],
 		message1: '%1',
 		args1: [{ type: 'input_statement', name: 'DO0' }],
 		message2: 'else if %1',
-		args2: [{ type: 'input_value', name: 'IF1', check: 'Boolean' }],
+		args2: [{ type: 'input_value', name: 'IF1', check: ['Boolean', 'Number'] }],
 		message3: '%1',
 		args3: [{ type: 'input_statement', name: 'DO1' }],
 		message4: 'else %1',
@@ -197,5 +197,29 @@ Blockly.common.defineBlocksWithJsonArray([
 		output: 'Boolean',
 		extensions: ['shadow_colour'],
 		style: 'uncategorized_blocks'
+	},
+	{
+		type: 'arithmetic',
+		message0: '%1',
+		args0: [{ type: 'input_value', name: 'NUM0', check: 'Number' }],
+		message1: '%1 %2',
+		args1: [
+			{ type: 'input_dummy', name: 'OP1' },
+			{
+				type: 'field_dropdown',
+				name: 'OP1',
+				options: [
+					['+', 'ADD'],
+					['-', 'SUB'],
+					['*', 'MUL'],
+					['/', 'DIV']
+				]
+			}
+		],
+		message2: '%1',
+		args2: [{ type: 'input_value', name: 'NUM1', check: 'Number' }],
+		output: 'Number',
+		style: 'motion_blocks',
+		mutator: 'expandable'
 	}
 ]);

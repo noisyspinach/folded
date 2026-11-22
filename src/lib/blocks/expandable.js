@@ -11,7 +11,7 @@ const camel = (s) =>
 const pascal = (s) => camel(s).replace(/^./, (c) => c.toUpperCase());
 
 const label = (i) =>
-	i?.fieldRow.find((f) => !(f instanceof Blockly.FieldImage) && f.getText?.())?.getText?.() ?? '';
+	i?.fieldRow?.find((f) => !(f instanceof Blockly.FieldImage) && f.getText?.())?.getText?.() ?? '';
 
 const rows = (b) =>
 	b.inputList.reduce((m, i) => {
@@ -31,11 +31,41 @@ const trailing = (b) => {
 		: [];
 };
 
+const is = (f, C) => typeof C === 'function' && f instanceof C;
+const angle = () => Blockly.fieldRegistry.fromJson({ type: 'field_angle' })?.constructor;
+
+const fieldSpec = (f) => {
+	const v = f.getValue();
+	const name = f.name;
+	if (is(f, Blockly.FieldDropdown))
+		return { kind: 'dropdown', name, options: f.getOptions(false), value: v };
+	if (is(f, angle())) return { kind: 'angle', name, value: v };
+	if (is(f, Blockly.FieldNumber)) return { kind: 'number', name, value: v };
+	if (is(f, Blockly.FieldTextInput)) return { kind: 'text', name, value: v };
+	return { kind: 'label', text: f.getText() };
+};
+
+const makeField = (s) => {
+	if (s.kind === 'dropdown') {
+		const f = new Blockly.FieldDropdown(s.options);
+		f.setValue(s.value);
+		return f;
+	}
+	if (s.kind === 'angle') {
+		const A = angle();
+		return new A(s.value);
+	}
+	if (s.kind === 'number') return new Blockly.FieldNumber(s.value);
+	if (s.kind === 'text') return new Blockly.FieldTextInput(s.value);
+	return new Blockly.FieldLabel(s.text);
+};
+
 const describe = (i) => ({
 	name: i.name,
 	type: i.type,
 	check: i.type === Blockly.inputs.inputTypes.VALUE ? i.connection.getCheck() : null,
-	label: label(i)
+	label: label(i),
+	fields: i.fieldRow.filter((f) => !(f instanceof Blockly.FieldImage)).map(fieldSpec)
 });
 
 const append = (b, s, n) => {
@@ -46,7 +76,12 @@ const append = (b, s, n) => {
 				? b.appendDummyInput(n)
 				: b.appendValueInput(n);
 	if (s.check) i.setCheck(s.check);
-	if (s.label) i.appendField(s.label);
+	const suffix = /\d+$/.exec(n)?.[0] ?? '';
+	if (s.fields?.length) {
+		s.fields.forEach((f) =>
+			i.appendField(makeField(f), f.name ? f.name.replace(/\d+$/, '') + suffix : undefined)
+		);
+	} else if (s.label) i.appendField(s.label);
 	return i;
 };
 
@@ -69,6 +104,16 @@ const order = (b, s) => {
 			.forEach((n) => rows(b)[n].forEach((i) => b.moveInputBefore(i.name, o.name)));
 	}
 };
+
+function merge(b) {
+	for (const i of [...b.inputList]) {
+		if (i.name || !i.fieldRow.length) continue;
+		const prev = b.inputList[b.inputList.indexOf(i) - 1];
+		if (!prev || prev.fieldRow.length) continue;
+		i.fieldRow.slice().forEach((f) => prev.appendField(makeField(fieldSpec(f)), f.name));
+		b.removeInput(i.name);
+	}
+}
 
 function setShape(b, count, on, s) {
 	let max = last(b);
@@ -101,7 +146,7 @@ export function registerExpandable(name = 'expandable') {
 			saveExtraState() {
 				const s = {};
 				const n = last(this);
-				if (n > 0) s[camel(label(rows(this)[n][0])) + 'Count'] = n;
+				if (n > 0) s[this.expandable_.key + 'Count'] = n;
 				if (optional(this, this.expandable_.optional).length) {
 					s['has' + pascal(this.expandable_.optional[0].label)] = true;
 				}
@@ -111,19 +156,36 @@ export function registerExpandable(name = 'expandable') {
 				let count = 0;
 				let on = false;
 				for (const [k, v] of Object.entries(state ?? {})) {
-					if (k.endsWith('Count')) {
-						if (camel(this.expandable_.template[0]?.label ?? '') === k.slice(0, -5))
-							count = +v || 0;
-					} else if (k.startsWith('has') && v) on = true;
+					if (k === this.expandable_.key + 'Count') count = +v || 0;
+					else if (k.startsWith('has') && v) on = true;
 				}
 				setShape(this, count, on, this.expandable_);
+			},
+			mutationToDom() {
+				const xml = Blockly.utils.xml.createElement('mutation');
+				xml.setAttribute('count', String(last(this)));
+				if (optional(this, this.expandable_.optional).length) xml.setAttribute('optional', 'true');
+				return xml;
+			},
+			domToMutation(xml) {
+				setShape(
+					this,
+					Number(xml.getAttribute('count')) || 0,
+					xml.getAttribute('optional') === 'true',
+					this.expandable_
+				);
 			}
 		},
 		function () {
+			merge(this);
 			const max = last(this);
+			const template = max > 0 ? rows(this)[max].map(describe) : [];
 			this.expandable_ = {
-				template: max > 0 ? rows(this)[max].map(describe) : [],
-				optional: trailing(this).map(describe)
+				template,
+				optional: trailing(this).map(describe),
+				key:
+					camel(template[0]?.label ?? '') ||
+					(template[0]?.name ?? '').replace(/\d+$/, '').toLowerCase()
 			};
 			for (let i = max; i > 0; i -= 1) removeRow(this, i);
 			optional(this, this.expandable_.optional).forEach((i) => remove(this, i));

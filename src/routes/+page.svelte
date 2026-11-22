@@ -49,6 +49,28 @@
 		vm.stop();
 	}
 
+	let debugOpen = $state(false);
+	let projectData = $state('');
+	let vmData = $state('');
+
+	function refreshProject() {
+		if (debugOpen) projectData = editor.getXml();
+	}
+	function refreshVM() {
+		if (debugOpen && vm) vmData = vm.debug();
+	}
+
+	$effect(() => {
+		if (!debugOpen) return;
+		refreshProject();
+		refreshVM();
+		const id = setInterval(() => {
+			refreshProject();
+			refreshVM();
+		}, 250);
+		return () => clearInterval(id);
+	});
+
 	onDestroy(() => cancelAnimationFrame(frame));
 </script>
 
@@ -62,5 +84,18 @@
 			Framerate
 			<input type="number" min="1" step="1" bind:value={fps} onchange={setFps} />
 		</label>
+		<details bind:open={debugOpen}>
+			<summary>Debug</summary>
+			<div class="columns">
+				<section>
+					<h3>Project data</h3>
+					<textarea>{projectData}</textarea>
+				</section>
+				<section>
+					<h3>VM</h3>
+					<textarea>{vmData}</textarea>
+				</section>
+			</div>
+		</details>
 	</div>
 </div>
