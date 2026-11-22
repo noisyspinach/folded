@@ -40,6 +40,7 @@ export class FieldToggle extends Blockly.Field {
 
 	showEditor_() {
 		this.setValue(!this.getValue());
+		this.onToggle?.(this.getValue());
 	}
 }
 

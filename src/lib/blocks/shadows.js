@@ -1,5 +1,7 @@
 import * as Blockly from 'blockly';
 
+export const num = (n) => ({ shadow: { type: 'shadow_num', fields: { NUM: n } } });
+
 export function fillEmptyInputs(workspace) {
 	workspace.addChangeListener((e) => {
 		if (e.isUiEvent) return;

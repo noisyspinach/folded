@@ -1,4 +1,5 @@
-const num = (n) => ({ shadow: { type: 'shadow_num', fields: { NUM: n } } });
+import { num } from './shadows.js';
+
 export const toolbox = {
 	kind: 'categoryToolbox',
 	contents: [
@@ -11,35 +12,21 @@ export const toolbox = {
 		{
 			kind: 'category',
 			name: 'Control',
-			colour: '#ffab19',
+			colour: '#5162e0',
 			contents: [
 				{
 					kind: 'block',
 					type: 'set_fps',
-					inputs: {
-						FPS: {
-							shadow: {
-								type: 'shadow_num',
-								fields: { NUM: 30 }
-							}
-						}
-					}
+					inputs: { FPS: num(30) }
 				},
 				{
 					kind: 'block',
 					type: 'repeat',
-					inputs: {
-						TIMES: {
-							shadow: {
-								type: 'shadow_num',
-								fields: { NUM: 10 }
-							}
-						}
-					}
+					inputs: { TIMES: num(10) }
 				},
 				{
 					kind: 'block',
-					type: 'controls_if',
+					type: 'if',
 					inputs: { IF0: { shadow: { type: 'shadow_bool', fields: { BOOL: true } } } }
 				},
 				{ kind: 'block', type: 'wait', inputs: { TIME: num(1) } },
@@ -60,31 +47,17 @@ export const toolbox = {
 		{
 			kind: 'category',
 			name: 'Movement',
-			colour: '#fe9e5a',
+			colour: '#46c64f',
 			contents: [
 				{
 					kind: 'block',
 					type: 'change_x',
-					inputs: {
-						DX: {
-							shadow: {
-								type: 'shadow_num',
-								fields: { NUM: 10 }
-							}
-						}
-					}
+					inputs: { DX: num(10) }
 				},
 				{
 					kind: 'block',
 					type: 'change_y',
-					inputs: {
-						DY: {
-							shadow: {
-								type: 'shadow_num',
-								fields: { NUM: 10 }
-							}
-						}
-					}
+					inputs: { DY: num(10) }
 				},
 				{
 					kind: 'block',
@@ -93,7 +66,7 @@ export const toolbox = {
 						DEGREES: {
 							shadow: {
 								type: 'shadow_angle',
-								fields: { ANGLE: 15 }
+								fields: { ANGLE: 1 }
 							}
 						}
 					}

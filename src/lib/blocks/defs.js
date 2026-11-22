@@ -3,9 +3,9 @@ import { registerFieldAngle } from '@blockly/field-angle';
 import * as Blockly from 'blockly';
 import RotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
 import RotateCw from 'lucide-static/icons/rotate-cw.svg?raw';
+import './expandable.js';
 import './fields.js';
 // I could do import { RotateCcw, RotateCw } from 'lucide-static'; but build times get slow
-import('@blockly/block-plus-minus'); // Wow that works
 
 registerFieldAngle();
 
@@ -128,6 +128,25 @@ Blockly.common.defineBlocksWithJsonArray([
 		previousStatement: null,
 		nextStatement: null,
 		style: 'control_blocks'
+	},
+	{
+		type: 'if',
+		message0: 'if %1',
+		args0: [{ type: 'input_value', name: 'IF0', check: 'Boolean' }],
+		message1: '%1',
+		args1: [{ type: 'input_statement', name: 'DO0' }],
+		message2: 'else if %1',
+		args2: [{ type: 'input_value', name: 'IF1', check: 'Boolean' }],
+		message3: '%1',
+		args3: [{ type: 'input_statement', name: 'DO1' }],
+		message4: 'else %1',
+		args4: [{ type: 'input_dummy', name: 'ELSE_LABEL' }],
+		message5: '%1',
+		args5: [{ type: 'input_statement', name: 'ELSE' }],
+		previousStatement: null,
+		nextStatement: null,
+		style: 'control_blocks',
+		mutator: 'expandable'
 	},
 	{
 		type: 'wait',
