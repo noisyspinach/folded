@@ -44,4 +44,36 @@ export class FieldToggle extends Blockly.Field {
 	}
 }
 
+export class FieldButton extends Blockly.Field {
+	SERIALIZABLE = false;
+
+	constructor(iconUrl, onClick) {
+		super(iconUrl);
+		this.onClick = onClick;
+	}
+
+	initView() {
+		this.imageElement = Blockly.utils.dom.createSvgElement(
+			Blockly.utils.Svg.IMAGE,
+			{ width: 18, height: 18 },
+			this.fieldGroup_
+		);
+		this.textElement_ = this.imageElement;
+	}
+
+	render_() {
+		this.imageElement.setAttribute('href', this.getValue());
+		this.size_.width = 18;
+		this.size_.height = 18;
+	}
+
+	getText_() {
+		return '';
+	}
+
+	showEditor_() {
+		this.onClick?.();
+	}
+}
+Blockly.fieldRegistry.register('field_button', FieldButton);
 Blockly.fieldRegistry.register('field_toggle', FieldToggle);

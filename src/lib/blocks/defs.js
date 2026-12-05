@@ -5,6 +5,7 @@ import RotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
 import RotateCw from 'lucide-static/icons/rotate-cw.svg?raw';
 import './expandable.js';
 import './fields.js';
+import './procedures.js';
 // I could do import { RotateCcw, RotateCw } from 'lucide-static'; but build times get slow
 
 registerFieldAngle();
@@ -221,5 +222,39 @@ Blockly.common.defineBlocksWithJsonArray([
 		output: 'Number',
 		style: 'motion_blocks',
 		mutator: 'expandable'
+	},
+	{
+		type: 'procedure_define',
+		message0: 'define %1',
+		args0: [{ type: 'field_input', name: 'NAME', text: 'my block' }],
+		message1: '%1',
+		args1: [{ type: 'input_statement', name: 'BODY' }],
+		style: 'procedure_blocks',
+		mutator: 'procedure_define'
+	},
+	{
+		type: 'call',
+		message0: '%1',
+		args0: [{ type: 'field_label', name: 'NAME', text: '' }],
+		inputsInline: true,
+		previousStatement: null,
+		nextStatement: null,
+		style: 'procedure_blocks',
+		mutator: 'procedure_call'
+	},
+	{
+		type: 'procedure_arg',
+		message0: '%1',
+		args0: [{ type: 'input_dummy', name: 'ARG' }],
+		output: 'Number',
+		style: 'procedure_blocks',
+		mutator: 'procedure_arg'
+	},
+	{
+		type: 'procedure_return',
+		message0: 'return %1',
+		args0: [{ type: 'input_value', name: 'VALUE' }],
+		previousStatement: null,
+		style: 'procedure_blocks'
 	}
 ]);

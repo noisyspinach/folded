@@ -6,6 +6,7 @@
 	import '@fontsource/adwaita-sans';
 	import * as Blockly from 'blockly';
 	import { onMount } from 'svelte';
+	import { setupProcedures } from './blocks/procedures.js';
 	import { fillEmptyInputs } from './blocks/shadows.js';
 
 	let container;
@@ -50,7 +51,9 @@
 			},
 			grid: { spacing: 20, length: 3, colour: '#ccc', snap: true }
 		});
+		workspace.getFlyout()?.setRecyclingEnabled(false);
 		fillEmptyInputs(workspace);
+		setupProcedures(workspace);
 		return () => workspace.dispose();
 	});
 </script>

@@ -15,6 +15,7 @@ export const theme = Blockly.Theme.defineTheme('folded', {
 		motion_blocks: style('#46c64f'),
 		control_blocks: style('#5162e0'),
 		logic_blocks: style('#5162e0'),
+		procedure_blocks: style('#ff66de'),
 		uncategorized_blocks: style('#aaaaaa')
 	},
 	fontStyle: {
