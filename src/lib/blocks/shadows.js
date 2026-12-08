@@ -15,7 +15,7 @@ export function fillEmptyInputs(workspace) {
 				let shadow;
 				switch (conn.getCheck()?.[0]) {
 					case 'Boolean':
-						shadow = { type: 'shadow_bool', fields: { BOOL: true } };
+						shadow = { type: 'shadow_bool', fields: { BOOL: false } };
 						break;
 					case 'Number':
 						shadow = { type: 'shadow_num', fields: { NUM: 0 } };

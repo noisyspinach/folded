@@ -20,7 +20,7 @@
 		<block type="if">
 			<value name="IF0">
                 <shadow type="shadow_bool">
-                    <field name="BOOL">TRUE</field>
+                    <field name="BOOL">FALSE</field>
                 </shadow>
             </value>
 		</block>
@@ -34,7 +34,7 @@
 		<block type="while">
 			<value name="COND">
                 <shadow type="shadow_bool">
-                    <field name="BOOL">TRUE</field>
+                    <field name="BOOL">FALSE</field>
                 </shadow>
             </value>
 		</block>
